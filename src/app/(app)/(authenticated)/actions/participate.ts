@@ -14,11 +14,17 @@ export async function participate ({ courseId }: {courseId: string}) {
     }
 
     try {
+        const course = await payload.findByID({
+            collection: "courses",
+            id: courseId,
+        });
+
         const createdParticipation =await payload.create({
             collection: 'participation',
             data: {
                 course: courseId,
                 customer: user.id,
+                tenant: course.tenant, 
                 progress: 0
             },
             overrideAccess: false,

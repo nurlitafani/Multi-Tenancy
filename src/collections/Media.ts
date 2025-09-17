@@ -11,6 +11,13 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      name: 'tenants',
+      type: 'relationship',
+      relationTo: 'tenants',
+      required: true,
+      hasMany: true,
+    },
   ],
   upload: true,
 }

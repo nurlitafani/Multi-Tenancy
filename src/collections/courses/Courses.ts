@@ -40,7 +40,7 @@ export const Courses: CollectionConfig = {
       label: 'Image',
       type: 'relationship',
       relationTo: 'media',
-      required: true,
+      required: false,
     },
     {
       name: 'curriculum',
@@ -49,5 +49,11 @@ export const Courses: CollectionConfig = {
       required: true,
       blocks: [VideoBlock, QuizBlock, FinishBlock],
     },
+    // {
+    //   name: 'tenants',
+    //   type: 'relationship',
+    //   relationTo: 'tenants',
+    //   required: true,
+    // }
   ],
 }

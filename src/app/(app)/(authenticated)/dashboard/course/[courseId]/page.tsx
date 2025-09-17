@@ -78,7 +78,7 @@ const CoursePage = async ({ params }: { params: { courseId: string } }) => {
       </div>
 
       <h1 className="text-3xl font-bold">{course.title}</h1>
-      <p className="text-gray-300">{course.description}</p>
+      <p className="text-left text-gray-300 whitespace-pre-line">{course.description}</p>
 
       <div>
         <h2 className="text-xl font-semibold mt-6 mb-2">Curriculum</h2>

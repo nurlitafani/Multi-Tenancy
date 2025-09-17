@@ -47,6 +47,10 @@ const page = async () => {
     console.log(e)
   }
 
+  // const tenants = await payload.find({
+  //   collection: 'tenants',
+  //   depth: 2, // biar relasi course ikut di-join
+  // })
 
   return <div className="flex flex-col mx-auto w-full max-w-4xl p-4 gap-4">
     <div className="text-xl">Welcome <span className="text-gray-400">{user?.email}</span></div>
@@ -63,8 +67,11 @@ const page = async () => {
       <Suspense fallback={<div>Loading...</div>}>
         {courses.map((course) => {
           return (
-            <Link href={`/dashboard/course/${course.id}`} key={course.id} className="flex flex-col cursor-pointer relative border border-gray-700 hover:border-white transition ease-in-out duration-100 overflow-hidden">
+            <Link href={`/dashboard/course/${course.id}`} key={course.id} className="flex flex-col cursor-pointer relative border border-black hover:border-white transition ease-in-out duration-100 overflow-hidden">
               <div className="relative w-full aspect-video"><Image alt={`${course.title} thumbnail`} src={typeof course.image === 'string' ? course.image : course.image?.url || '/default.jpg'} fill={true} /></div>
+              <div className="p-2 text-center text-medium font-medium text-white bg-black">
+                {course.title}
+              </div>
             </Link>
           )
         })}
